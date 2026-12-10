@@ -123,6 +123,15 @@ export const localProjects: Project[] = [
     gallery: apex, studioStudy: false, galleryLayout: "scroll",
   },
   {
+    slug: "time-gypsum", title: "Time Gypsum", category: "Brand identity",
+    description: "A new identity project for Time Gypsum. Full project details are coming soon.",
+    challenge: "Create a clear and memorable brand presence for Time Gypsum.",
+    approach: "The identity project is in progress. Brand marks and applications will be added soon.",
+    deliverables: ["Brand identity", "Logo design"],
+    cover: { url: "/works/time-gypsum/Cover.webp", width: 1800, height: 946, alt: "Architectural facade preview for the upcoming Time Gypsum identity" },
+    gallery: [], studioStudy: false, galleryLayout: "scroll",
+  },
+  {
     slug: "posters-and-campaigns", title: "Posters & campaigns", category: "Campaign design",
     description: "Ten campaign pieces across sport, lifestyle, communication, finance, and property. Different audiences. Distinctive visual voices.",
     approach: "This collection brings together ten campaign designs for audiences in sport, lifestyle, communication, finance, and property. Each piece uses its own subject, palette, and composition to suit its message, from padel and furniture imagery to mobile communication, financial partnership, and real-estate promotion. Together, the posters show how art direction and graphic design can make separate campaign messages clear while giving each one a distinct visual character. The gallery is intentionally varied: some pieces use people and objects as the main focus, while others rely on typography, color, and simple graphic layouts. The sequence gives each campaign room to stand on its own and makes the differences between subject areas easy to see. It also shows the range of formats in which campaign design can appear, including social artwork and larger poster-style compositions. This is a selection of creative directions, not a single shared campaign identity.",

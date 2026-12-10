@@ -30,6 +30,7 @@ export default async function Home() {
   const { settings, projects, services } = await getContent();
   const studioProject = projects.find((project) => project.studioStudy);
   const clientProjects = projects.filter((project) => !project.studioStudy);
+  const selectedProjects = clientProjects.filter((project) => project.slug !== "posters-and-campaigns");
   const posterProject = clientProjects.find((project) => project.galleryLayout === "grid");
   const showcase = clientProjects.flatMap<Project["gallery"][number]>((project) => project.cover ? [{ kind: "image", ...project.cover }] : []).slice(0, 5);
   const hasGallery = showcase.length > 0 || !!studioProject;
@@ -67,7 +68,7 @@ export default async function Home() {
       <PortfolioStage />
       <section className="section selected-work" id="selected-work">
         <Reveal><div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2><span className="text-gradient" data-sweep>Ideas made</span><br /><span className="text-gradient text-gradient-light" data-sweep>unmistakable.</span></h2></div><Link href="/work" className="see-all-link">See all of our works <span aria-hidden="true">→</span></Link></div></Reveal>
-        <div className="work-grid">{(clientProjects.length ? clientProjects : projects).map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}</div>
+        <div className="work-grid">{(selectedProjects.length ? selectedProjects : projects).map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}</div>
         {!projects.length && <p className="empty-state">New work is on its way. <Link href="/contact">Start a conversation.</Link></p>}
       </section>
       {hasGallery && <SectionTransition direction="into-dark" />}

@@ -110,6 +110,8 @@ body:has(.homepage) .announcement-window { padding-top: 8px; padding-bottom: 8px
 .project-visual { overflow: hidden; position: relative; aspect-ratio: 1 / 1; background: var(--navy); }
 .project-visual > img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .project-card:hover .project-visual > img { transform: scale(1.025); }
+.project-card[data-project="solvanta-labs"] .project-visual > img, .project-card[data-project="apex"] .project-visual > img { transform: scale(1.38); transform-origin: center top; }
+.project-card[data-project="solvanta-labs"]:is(:hover, :focus-visible) .project-visual > img, .project-card[data-project="apex"]:is(:hover, :focus-visible) .project-visual > img { transform: scale(1.42); }
 /* Pointer parallax: the card visual drifts toward the cursor while its overlays counter-drift for depth. Both ease back to rest when the pointer leaves; the vars are written per frame by components/pointer-parallax.tsx. */
 .project-visual { --parallax-x: 0; --parallax-y: 0; --parallax-shift: 10px; --parallax-shift-overlay: -5px; translate: calc(var(--parallax-x) * var(--parallax-shift)) calc(var(--parallax-y) * var(--parallax-shift)); }
 .project-visual[data-parallax="tracking"] { will-change: translate; }
@@ -400,17 +402,17 @@ body:has(.homepage) .announcement-window { padding-top: 8px; padding-bottom: 8px
 .portfolio-stage-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 18px; color: var(--jordy); }
 .portfolio-stage-heading .eyebrow { font-size: var(--step--1); }
 .portfolio-stack { display: grid; gap: 24px; padding-bottom: 55svh; }
-.portfolio-stack-panel { position: sticky; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(24px, 5vw, 72px); min-height: min(72svh, 760px); padding: clamp(28px, 6vw, 88px); overflow: hidden; border: 1px solid #e7e9ee; border-radius: var(--radius-lg); background: #fff; color: var(--navy); text-decoration: none; box-shadow: 0 22px 80px #05092612; }
+.portfolio-stack-panel { position: sticky; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 5vw, 72px); min-height: min(72svh, 760px); padding: clamp(28px, 6vw, 88px); overflow: hidden; border: 1px solid #e7e9ee; border-radius: var(--radius-lg); background: #fff; color: var(--navy); text-decoration: none; box-shadow: 0 22px 80px #05092612; }
 .portfolio-stack-panel:nth-child(1) { top: 84px; z-index: 1; }
 .portfolio-stack-panel:nth-child(2) { top: 100px; z-index: 2; }
 .portfolio-stack-panel:nth-child(3) { top: 116px; z-index: 3; }
 .portfolio-stack-panel:nth-child(4) { top: 132px; z-index: 4; }
-.portfolio-stack-copy { position: relative; z-index: 2; }
+.portfolio-stack-copy { position: relative; z-index: 2; min-width: 0; }
 .portfolio-stack-copy .eyebrow { opacity: .65; }
-.portfolio-stack-copy h2 { margin: 28px 0 16px; font-size: clamp(44px, 7vw, 100px); font-weight: 450; letter-spacing: -.07em; line-height: .92; }
+.portfolio-stack-copy h2 { margin: 22px 0 14px; font-size: clamp(38px, 4vw, 58px); font-weight: 500; letter-spacing: -.065em; line-height: .94; overflow-wrap: anywhere; }
 .portfolio-stack-copy p { margin: 0 0 30px; color: currentColor; opacity: .72; font-size: var(--step-0h); }
 .portfolio-stack-link { display: inline-flex; align-items: center; gap: 20px; padding-bottom: 8px; border-bottom: 1px solid currentColor; font-size: var(--step--1); }
-.portfolio-stack-preview { position: relative; min-width: 0; height: min(58svh, 610px); overflow: hidden; background: #fff; border: 1px solid #eef0f3; border-radius: var(--radius-md); }
+.portfolio-stack-preview { position: relative; min-width: 0; width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: min(58svh, 610px); overflow: hidden; background: #fff; border: 1px solid #eef0f3; border-radius: var(--radius-md); }
 .portfolio-stage-image { position: absolute; inset: 0; }
 .portfolio-stack-preview img { object-fit: contain; object-position: center top; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
 .portfolio-stack-panel:hover .portfolio-stack-preview img { transform: scale(1.035); }
@@ -631,9 +633,9 @@ a:is(:hover, :focus-visible) .web-tile-art small { color: var(--cyan); }
   .portfolio-stack-panel:nth-child(2) { top: 84px !important; }
   .portfolio-stack-panel:nth-child(3) { top: 96px !important; }
   .portfolio-stack-panel:nth-child(4) { top: 108px !important; }
-  .portfolio-stack-copy h2 { margin: 18px 0 10px; font-size: clamp(42px, 12vw, 72px); }
+  .portfolio-stack-copy h2 { margin: 18px 0 10px; font-size: clamp(38px, 10vw, 56px); }
   .portfolio-stack-copy p { margin-bottom: 18px; }
-  .portfolio-stack-preview { height: auto; min-height: 0; }
+  .portfolio-stack-preview { height: auto; min-height: 0; aspect-ratio: 1.6 / 1; }
   .web-tile-art { gap: 8px; padding: 12px; }
   .web-tile-art strong { font-size: var(--step-1); }
   .web-tile-status { padding: 5px 9px; font-size: 10px; }
