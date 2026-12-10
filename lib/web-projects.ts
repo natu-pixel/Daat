@@ -28,4 +28,10 @@ export const webProjects: WebProject[] = [
     status: "in-development",
     image: { url: "/web/brenstore.webp", alt: "Bren Store online shop homepage, currently in development" },
   },
+  {
+    name: "Shega Events",
+    domain: "Website coming soon",
+    status: "in-development",
+    image: { url: "/web/shega-events.webp", alt: "Shega Events website concept with a full-screen event photograph and navigation" },
+  },
 ];

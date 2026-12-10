@@ -74,6 +74,18 @@ export default async function Home() {
       {showcase.length ? <ScrollGallery media={showcase} heading={"Our work.\nIn full color."} credit="Selected DAAT projects" /> : studioProject && <ScrollGallery media={studioProject.gallery} studioStudy={studioProject.gallery.length === 0} />}
       {hasGallery && <SectionTransition direction="into-light" />}
       {posterProject && <PosterPreview project={posterProject} />}
+      <section className="upcoming-logo section" aria-labelledby="upcoming-logo-heading">
+        <div className="upcoming-logo-copy">
+          <span className="eyebrow">IDENTITY / COMING SOON</span>
+          <h2 id="upcoming-logo-heading">More marks.<br /><span className="muted">On the way.</span></h2>
+          <p>New logo and identity projects are in progress. Check back soon to see the next work take shape.</p>
+        </div>
+        <div className="upcoming-logo-placeholder" aria-label="Upcoming logo project placeholder">
+          <span className="upcoming-logo-orbit" aria-hidden="true" />
+          <span className="upcoming-logo-word">LOGO<span> / 04</span></span>
+          <span className="upcoming-logo-caption">NEXT IDENTITY PROJECT</span>
+        </div>
+      </section>
       <div className="services-split">
         <div className="services-media">
           <Image src="/BPT.jpg" alt="BPT brand project" fill sizes="(max-width: 900px) 100vw, 32vw" className="services-image" />

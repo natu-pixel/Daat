@@ -9,7 +9,7 @@ function PortfolioPanel({ project, index }: { project: WebProject; index: number
       <div className="portfolio-stack-copy">
         <span className="eyebrow">WEBSITE / {String(index + 1).padStart(2, "0")}</span>
         <h2>{project.name}</h2>
-        <p>{project.status === "in-development" ? "A new digital experience is taking shape." : project.domain}</p>
+        <p>{project.status === "in-development" ? (project.name === "Shega Events" ? "A new event experience is on the way." : "A new digital experience is taking shape.") : project.domain}</p>
         {project.status === "in-development"
           ? <span className="web-tile-status"><i aria-hidden="true" /> In development</span>
           : <span className="portfolio-stack-link">Explore website <span aria-hidden="true">↗</span></span>}
