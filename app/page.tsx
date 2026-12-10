@@ -68,25 +68,25 @@ export default async function Home() {
       <PortfolioStage />
       <section className="section selected-work" id="selected-work">
         <Reveal><div className="section-heading"><div><span className="eyebrow">01 / SELECTED WORK</span><h2><span className="text-gradient" data-sweep>Ideas made</span><br /><span className="text-gradient text-gradient-light" data-sweep>unmistakable.</span></h2></div><Link href="/work" className="see-all-link">See all of our works <span aria-hidden="true">→</span></Link></div></Reveal>
-        <div className="work-grid">{(selectedProjects.length ? selectedProjects : projects).map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}</div>
+        <div className="work-grid">
+          {(selectedProjects.length ? selectedProjects : projects).map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}
+          <Link href="/contact" className="project-card upcoming-logo-card" aria-label="Discuss the upcoming identity project">
+            <div className="project-visual upcoming-logo-placeholder">
+              <span className="project-tag">Coming soon</span>
+              <span className="upcoming-logo-orbit" aria-hidden="true" />
+              <span className="upcoming-logo-word">LOGO<span> / 04</span></span>
+              <span className="upcoming-logo-caption">NEXT IDENTITY PROJECT</span>
+              <span className="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div className="project-info"><h3>Upcoming identity</h3><span className="project-info-type">Logo design / In progress</span></div>
+          </Link>
+        </div>
         {!projects.length && <p className="empty-state">New work is on its way. <Link href="/contact">Start a conversation.</Link></p>}
       </section>
       {hasGallery && <SectionTransition direction="into-dark" />}
       {showcase.length ? <ScrollGallery media={showcase} heading={"Our work.\nIn full color."} credit="Selected DAAT projects" /> : studioProject && <ScrollGallery media={studioProject.gallery} studioStudy={studioProject.gallery.length === 0} />}
       {hasGallery && <SectionTransition direction="into-light" />}
       {posterProject && <PosterPreview project={posterProject} />}
-      <section className="upcoming-logo section" aria-labelledby="upcoming-logo-heading">
-        <div className="upcoming-logo-copy">
-          <span className="eyebrow">IDENTITY / COMING SOON</span>
-          <h2 id="upcoming-logo-heading">More marks.<br /><span className="muted">On the way.</span></h2>
-          <p>New logo and identity projects are in progress. Check back soon to see the next work take shape.</p>
-        </div>
-        <div className="upcoming-logo-placeholder" aria-label="Upcoming logo project placeholder">
-          <span className="upcoming-logo-orbit" aria-hidden="true" />
-          <span className="upcoming-logo-word">LOGO<span> / 04</span></span>
-          <span className="upcoming-logo-caption">NEXT IDENTITY PROJECT</span>
-        </div>
-      </section>
       <div className="services-split">
         <div className="services-media">
           <Image src="/BPT.jpg" alt="BPT brand project" fill sizes="(max-width: 900px) 100vw, 32vw" className="services-image" />
