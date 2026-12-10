@@ -105,22 +105,32 @@ body:has(.homepage) .announcement-window { padding-top: 8px; padding-bottom: 8px
 .text-link { display: inline-flex; align-items: center; gap: 24px; font-size: var(--step-0); padding-bottom: 7px; border-bottom: 1px solid currentColor; }
 .text-link span { font-size: var(--step-0h); line-height: 1; transition: transform .2s; }
 .text-link:hover span { transform: translate(3px, -3px); }
-.project-card { display: flex; flex-direction: column; gap: 16px; color: inherit; text-decoration: none; }
-.project-visual { overflow: hidden; position: relative; aspect-ratio: 1 / 1; background: #f1f2f4; }
+.project-card { display: block; margin-bottom: 52px; }
+.project-card:last-child { margin-bottom: 0; }
+.project-visual { overflow: hidden; position: relative; aspect-ratio: 1 / 1; background: var(--navy); }
 .project-visual > img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .project-card:hover .project-visual > img { transform: scale(1.025); }
 /* Pointer parallax: the card visual drifts toward the cursor while its overlays counter-drift for depth. Both ease back to rest when the pointer leaves; the vars are written per frame by components/pointer-parallax.tsx. */
 .project-visual { --parallax-x: 0; --parallax-y: 0; --parallax-shift: 10px; --parallax-shift-overlay: -5px; translate: calc(var(--parallax-x) * var(--parallax-shift)) calc(var(--parallax-y) * var(--parallax-shift)); }
 .project-visual[data-parallax="tracking"] { will-change: translate; }
-.project-tag, .project-open { translate: calc(var(--parallax-x) * var(--parallax-shift-overlay)) calc(var(--parallax-y) * var(--parallax-shift-overlay)); }
+.project-tag, .project-open, .project-info { translate: calc(var(--parallax-x) * var(--parallax-shift-overlay)) calc(var(--parallax-y) * var(--parallax-shift-overlay)); }
 .project-open { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--white); font-size: 28px; color: var(--navy); z-index: 3; transition: transform .25s, background .25s; }
 .project-card:hover .project-open { transform: rotate(45deg); background: var(--cyan); }
+/* Name and type sit on the photo; hover or focus darkens it slightly and opens the description. */
+.project-visual::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5,9,38,.62) 0%, rgba(5,9,38,.18) 32%, transparent 50%); pointer-events: none; }
+.project-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5,9,38,.45) 0%, rgba(5,9,38,.22) 55%, rgba(5,9,38,.1) 100%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.project-card:is(:hover, :focus-visible) .project-visual::after { opacity: 1; }
 .project-tag { position: absolute; top: clamp(16px, 2vw, 24px); left: clamp(16px, 2vw, 24px); z-index: 2; padding: 9px 16px; border-radius: 30px; background: #1d2230b3; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--white); font-size: var(--step--1); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
-.project-info { color: var(--navy); pointer-events: none; }
-.project-info h3 { margin: 0; font-size: var(--step-1h); font-weight: 550; letter-spacing: -.035em; line-height: 1.1; }
-.project-info-type { display: block; margin-top: 6px; font-size: var(--step-0); color: #646b7d; }
-.project-description { margin-top: 10px; }
-.project-description p { margin: 0; font-size: var(--step-0); line-height: 1.45; color: #50576a; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.project-info { position: absolute; left: clamp(18px, 2.4vw, 34px); right: clamp(18px, 2.4vw, 34px); bottom: clamp(18px, 2.4vw, 30px); z-index: 2; max-width: 540px; color: var(--white); pointer-events: none; }
+.project-info h3 { margin: 0; font-size: var(--step-1h); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+.project-info-type { display: block; margin-top: 6px; font-size: var(--step-0); color: #ffffffc7; }
+.project-description { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+.project-description p { min-height: 0; overflow: hidden; margin: 0; padding-top: 0; font-size: var(--step-0); line-height: 1.45; color: #ffffffeb; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; transition: padding-top .45s cubic-bezier(.2,.8,.2,1); }
+.project-card:is(:hover, :focus-visible) .project-description { grid-template-rows: 1fr; opacity: 1; }
+.project-card:is(:hover, :focus-visible) .project-description p { padding-top: 12px; }
+@media (hover: none) {
+  .project-visual::after, .project-description { display: none; }
+}
 .identity-art { background: var(--navy); position: relative; width: 100%; height: 100%; min-height: 350px; overflow: hidden; }
 .art-label, .art-bottom { position: absolute; left: 30px; right: 30px; display: flex; justify-content: space-between; z-index: 2; color: var(--cyan); font-size: 10px; letter-spacing: .07em; }
 .art-label { top: 28px; }

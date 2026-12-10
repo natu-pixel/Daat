@@ -111,7 +111,7 @@ export const localProjects: Project[] = [
     description: "A technology and energy identity with a warm accent, a distinctive linked symbol, and applications at every scale.",
     approach: "Black-and-white imagery, a connected symbol, and orange accents bring the Solvanta Labs collection together across print, digital layouts, apparel, and environmental graphics. The system balances a restrained base with a warm accent color, giving the identity a consistent thread across presentation materials, posters, clothing, social graphics, and a large interior wall. The linked mark provides a repeatable graphic element that works at both small and large scales. The presentation combines identity views with examples of how the graphic system can be used, from stationery and apparel to a stage screen and interior display. Monochrome photography keeps the compositions grounded, while orange adds a focused point of emphasis. The result is a flexible set of applications that gives the energy and technology themes a shared visual frame without relying on one format alone.",
     deliverables: ["Visual identity", "Digital applications", "Environmental graphics"],
-    cover: { ...solvanta[7], alt: "Solvanta Labs visual identity application" },
+    cover: { url: "/works/solvanta/Cover.webp", width: 1600, height: 1496, alt: "Solvanta Labs identity cover" },
     gallery: solvanta, studioStudy: false, galleryLayout: "scroll",
   },
   {
@@ -119,7 +119,7 @@ export const localProjects: Project[] = [
     description: "A sharp red-and-black identity, expressed through a directional mark, bold patterns, and considered brand applications.",
     approach: "The Apex collection brings its red symbol into apparel, app icons, stationery, signage, and social layouts, supported by a contrasting graphic pattern. Red and black create a strong visual contrast, while the directional shape gives the identity a distinctive mark that can stand alone or sit beside the wordmark. The applications show the system across both digital placements and physical brand materials, including an app icon, a business card, clothing, and campaign graphics. Across the gallery, the symbol shifts from a small interface icon to a larger graphic on printed and worn pieces. Pattern and color provide supporting elements, helping the identity feel connected when the main mark is used in different ways. These examples focus on the relationship between the core symbol and its applications, showing how a compact identity can carry through social content, stationery, and environmental use.",
     deliverables: ["Visual identity", "Brand applications", "Social graphics"],
-    cover: { ...apex[1], alt: "Apex identity concept and mark development" },
+    cover: { url: "/works/apex/Cover.webp", width: 3592, height: 3359, alt: "Apex identity cover" },
     gallery: apex, studioStudy: false, galleryLayout: "scroll",
   },
   {
