@@ -429,7 +429,9 @@ a:is(:hover, :focus-visible) .web-tile-art small { color: var(--cyan); }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 26px; }
 .work-grid .project-card { margin-bottom: 0; min-width: 0; }
 .poster-preview { background: #e7eaf0; }
-.upcoming-logo-card { margin-bottom: 52px; }
+.upcoming-logo-card { position: relative; margin-bottom: 52px; }
+.upcoming-logo-card .project-info { position: static; max-width: none; padding: 16px 4px 0; color: var(--navy); }
+.upcoming-logo-card .project-info-type { color: #596074; }
 .upcoming-logo-placeholder { position: relative; display: flex; aspect-ratio: 1 / 1; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #e3e6ec; border-radius: var(--radius-md); background: radial-gradient(circle at 50% 46%, #eef3ff 0, #f8f9fc 48%, #fff 72%); color: var(--navy); }
 .upcoming-logo-orbit { position: absolute; width: 58%; aspect-ratio: 1; border: 1px solid #c9d4ee; border-radius: 50%; }
 .upcoming-logo-orbit::before, .upcoming-logo-orbit::after { content: ""; position: absolute; inset: 13%; border: 1px solid #d9dfec; border-radius: 50%; }
